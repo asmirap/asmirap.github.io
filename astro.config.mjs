@@ -4,6 +4,6 @@ import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 
 export default defineConfig({
-  site: "https://asmirap.github.io",
+  site: "https://asmirapatil.com",
   integrations: [mdx(), sitemap(), tailwind()],
 });
