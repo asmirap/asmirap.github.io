@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  overflow-y: scroll;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply size-full;
+}
+
+body {
+  @apply font-sans antialiased;
+  @apply flex flex-col;
+  @apply bg-stone-100 dark:bg-stone-900;
+  @apply text-black/50 dark:text-white/75;
+}
+
+header {
+  @apply fixed top-0 left-0 right-0 z-50 py-5;
+  @apply bg-stone-100/75 dark:bg-stone-900/25;
+  @apply backdrop-blur-sm;
+}
+
+main {
+  @apply flex-1 py-32;
+}
+
+footer {
+  @apply py-5 text-sm;
+}
+
+article {
+  @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
+  @apply prose-headings:font-semibold prose-p:font-serif;
+  @apply prose-headings:text-black prose-headings:dark:text-white;
+}
+
+@layer utilities {
+  article a {
+    @apply font-sans text-current underline underline-offset-2;
+    @apply decoration-black/15 dark:decoration-white/30;
+    @apply transition-colors duration-300 ease-in-out;
+  }
+  article a:hover {
+    @apply text-black dark:text-white;
+    @apply decoration-black/25 dark:decoration-white/50;
+  }
+}
+
+.animate {
+  @apply opacity-0 translate-y-3;
+  @apply transition-all duration-700 ease-out;
+}
+
+.animate.show {
+  @apply opacity-100 translate-y-0;
+}
+
+html #back-to-top {
+  @apply opacity-0 pointer-events-none;
+}
+
+html.scrolled #back-to-top {
+  @apply opacity-100 pointer-events-auto;
+}
+/* Asmira's requested FT Paper background; Astro Nano typography and layout retained. */
+body { background-color:#fff1e5; color:#57534e; }
+header { background-color:rgb(255 241 229 / 96%); }
+article { --tw-prose-body:#57534e; --tw-prose-headings:#292524; --tw-prose-links:#44403c; --tw-prose-bullets:#93845a; }
+main { min-height:calc(100dvh - 80px); }
+html { scroll-padding-top: 100px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+:focus-visible { outline:2px solid #736123; outline-offset:5px; }
+.intro-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 12px 24px;
+  align-items: start;
+}
+.profile-photo {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 104px;
+  height: 120px;
+  object-fit: cover;
+  object-position: 50% 38%;
+  border-radius: 12px;
+  border: 1px solid #e5e0cf;
+}
+.intro-links { grid-column: 1 / -1; }
+#work article { margin-top: 8px; }
+@media (max-width: 540px) {
+  .intro-with-photo { grid-template-columns: 1fr 64px; align-items: center; column-gap: 12px; }
+  .profile-photo { grid-row: 1; width: 64px; height: 70px; }
+  .intro-with-photo article { grid-column: 1 / -1; }
+}
+.intro-links { display:flex; align-items:center; flex-wrap:wrap; gap:12px; font-size:.875rem; }
+.section-title { font-size:1rem; }
+.meta { font-family:Inter,sans-serif; font-size:.8125rem; margin-top:-.5rem!important; color:#7b7053; }
+.footer-line { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.footer-line a { text-decoration:underline; text-underline-offset:3px; }
+.skip-link { position:fixed; top:-70px; left:15px; padding:8px 15px; background:#fff1e5; color:#292524; border:1px solid #a08b4a; z-index:100; }
+.skip-link:focus { top:10px; }
+@media(prefers-reduced-motion:reduce) { .animate{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} }
+@media(scripting:none) { .animate{opacity:1;transform:none;} }
+/* Let long pages grow naturally instead of placing the footer over their content. */
+body { height:auto; min-height:100dvh; }
+main { flex-shrink:0; }

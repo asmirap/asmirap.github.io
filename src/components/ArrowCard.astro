@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  entry: CollectionEntry<"projects">;
+}
+
+const { entry } = Astro.props;
+---
+
+{entry.data.detailPage ? (
+  <a href={`/projects/${entry.slug}/`} class="group relative flex flex-col rounded-lg border border-black/15 py-3 px-4 pr-10 hover:bg-black/5 hover:text-black transition-colors duration-300">
+    <slot name="label" />
+  </a>
+) : (
+  <details id={entry.slug} class="group rounded-lg border border-black/15">
+    <summary class="relative flex cursor-pointer list-none flex-col rounded-lg py-3 px-4 pr-10 hover:bg-black/5 hover:text-black transition-colors duration-300">
+      <slot name="label" />
+    </summary>
+    <div class="space-y-3 px-4 pb-4 pt-2">
+      <slot />
+    </div>
+  </details>
+)}
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+</style>

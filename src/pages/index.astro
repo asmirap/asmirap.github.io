@@ -1,0 +1,95 @@
+---
+import { getCollection } from "astro:content";
+import ArrowCard from "@components/ArrowCard.astro";
+import Container from "@components/Container.astro";
+import PageLayout from "@layouts/PageLayout.astro";
+import Link from "@components/Link.astro";
+import { dateRange } from "@lib/utils";
+import { SITE, HOME, SOCIALS } from "@consts";
+const entries = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map(async entry => {
+    const { Content } = await entry.render();
+    return { ...entry, Content };
+  });
+const projects = await Promise.all(entries);
+const allwork = (await getCollection("work"))
+  .sort((a,b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
+const work = await Promise.all(allwork.map(async item => {
+  const { Content } = await item.render(); return {...item,Content};
+}));
+---
+<PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
+  <Container>
+    <div class="space-y-16">
+      <section id="about" class="intro-with-photo animate">
+        <h1 class="font-semibold text-black">Hi, I’m Asmira <span class="text-xl">👋</span></h1>
+        <img class="profile-photo" src="/asmira-patil.jpeg" width="1280" height="1240" alt="Asmira Patil" fetchpriority="high" />
+        <article>
+          <p>I’m a computer science student at UC Irvine, interested in software engineering and AI. My work includes Python applications, single-cell data analysis, and teaching programming in English and Japanese.</p>
+        </article>
+        <div class="intro-links">
+          <Link href="/AsmiraPatil_Resume.pdf" download>Download resume</Link>
+          {SOCIALS.map(social => <Link href={social.HREF} external>{social.NAME}</Link>)}
+        </div>
+      </section>
+      <section id="work" class="space-y-6">
+        <h2 class="section-title font-semibold text-black">Work</h2>
+        <ul class="flex flex-col space-y-8">{work.map(entry => <li>
+          <div class="text-sm opacity-75">{dateRange(entry.data.dateStart,entry.data.dateEnd)}</div>
+          <h3 class="font-semibold text-black dark:text-white">{entry.data.company}</h3>
+          <div class="text-sm opacity-75">{entry.data.role}</div>
+          <article><entry.Content /></article>
+        </li>)}</ul>
+      </section>
+      <section id="projects" class="space-y-6">
+        <h2 class="section-title font-semibold text-black">Projects</h2>
+        <ul class="flex flex-col gap-4">
+          {projects.map(project => (
+            <li>
+              <ArrowCard entry={project}>
+                <Fragment slot="label">
+                  <span class="font-semibold">{project.data.title}</span>
+                  <span class="text-sm">{project.data.description}</span>
+                  <svg aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 24 24"
+                    class="absolute top-1/2 right-2 -translate-y-1/2 size-5 group-open:rotate-90 stroke-2 fill-none stroke-current">
+                    <line x1="5" y1="12" x2="19" y2="12" class="translate-x-3 group-hover:translate-x-0 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-in-out" />
+                    <polyline points="12 5 19 12 12 19" class="-translate-x-1 group-hover:translate-x-0 transition-transform duration-300 ease-in-out" />
+                  </svg>
+                </Fragment>
+                {!project.data.detailPage && <article><project.Content /></article>}
+              </ArrowCard>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section id="education" class="space-y-4">
+        <h2 class="section-title font-semibold text-black">At UC Irvine</h2>
+        <article>
+          <p>B.S. in Computer Science · June 2029 (expected)<br />Director’s Scholarship · 3.9 GPA</p>
+        </article>
+      </section>
+      <section id="venushacks" class="space-y-3">
+        <h2 class="section-title font-semibold text-black"><Link href="https://www.linkedin.com/company/venushacks/" external>VenusHacks</Link></h2>
+        <p class="text-sm">Logistics Organizer · Nov 2026 – Present</p>
+        <article><p>I help plan logistics for hands-on workshops and mentor networking sessions at UC Irvine’s largest women-centric hackathon.</p></article>
+      </section>
+      <section id="pipeline" class="space-y-3">
+        <h2 class="section-title font-semibold text-black"><Link href="https://pipelineco.org/" external>Pipeline</Link></h2>
+        <p class="text-sm">Marketing Committee Member · Dec 2026 – Present</p>
+        <article><p>I design graphics, write captions, and track engagement for a UC network supporting underrepresented students in tech.</p></article>
+      </section>
+      <section id="contact" class="animate space-y-4">
+        <h2 class="section-title font-semibold text-black dark:text-white">Let’s connect</h2>
+
+        <ul class="flex flex-wrap gap-2">
+          {SOCIALS.map(social => <li class="flex gap-x-2 text-nowrap"><Link href={social.HREF} external aria-label={`${SITE.NAME} on ${social.NAME}`}>{social.NAME}</Link><span aria-hidden="true">/</span></li>)}
+          <li><Link href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</Link></li>
+        </ul>
+      </section>
+    </div>
+  </Container>
+</PageLayout>
