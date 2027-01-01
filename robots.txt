@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://asmirap.github.io/sitemap-index.xml
+Sitemap: https://asmirapatil.com/sitemap-index.xml
